@@ -1,0 +1,186 @@
+/* PS5-style black skin for GamePad Viewer */
+.controller.custom {
+  --body: #171329;
+  --key: #2e2752;
+  --line: #35e0e8;
+  --hit: #ff4fa3;
+  width: 600px;
+  height: 400px;
+  background: radial-gradient(circle at 50% 30%, #2a2250, var(--body) 70%);
+  border: 4px solid var(--line);
+  border-radius: 110px 110px 160px 160px;
+  box-shadow: 0 0 18px var(--line);
+}
+.custom.disconnected { opacity: .35; }
+.custom div { box-sizing: border-box; background-image: none; }
+.custom .quadrant { display: none; }
+
+.custom .triggers, .custom .bumpers, .custom .arrows,
+.custom .abxy, .custom .sticks, .custom .dpad { position: absolute; }
+
+/* Triggers (LT, RT) and bumpers (LB, RB) */
+.custom .triggers { left: 90px; top: 18px; width: 420px; height: 34px; }
+.custom .bumpers  { left: 90px; top: 60px; width: 420px; height: 22px; }
+.custom .trigger, .custom .bumper {
+  position: absolute; width: 110px; height: 100%;
+  background-color: var(--key); border-radius: 10px;
+}
+.custom .trigger { background-color: var(--hit); }
+.custom .trigger.left, .custom .bumper.left { left: 0; }
+.custom .trigger.right, .custom .bumper.right { right: 0; }
+.custom .bumper.pressed { background-color: var(--hit); }
+
+/* Back and Start */
+.custom .arrows { left: 242px; top: 140px; width: 116px; height: 22px; }
+.custom .back, .custom .start {
+  position: absolute; top: 0; width: 42px; height: 22px;
+  background-color: var(--key); border-radius: 11px;
+}
+.custom .back { left: 0; }
+.custom .start { right: 0; }
+
+/* A B X Y */
+.custom .abxy { left: 414px; top: 102px; width: 132px; height: 132px; }
+.custom .button {
+  position: absolute; width: 44px; height: 44px; border-radius: 50%;
+  background-color: var(--key); border: 2px solid var(--line);
+  color: #fff; font: bold 20px/40px sans-serif; text-align: center;
+}
+.custom .a { left: 44px; top: 88px; }
+.custom .b { left: 88px; top: 44px; }
+.custom .x { left: 0;    top: 44px; }
+.custom .y { left: 44px; top: 0; }
+.custom .a::after { content: "A"; }
+.custom .b::after { content: "B"; }
+.custom .x::after { content: "X"; }
+.custom .y::after { content: "Y"; }
+
+/* Sticks (the site moves them for you) */
+.custom .sticks { left: 0; top: 0; }
+.custom .stick {
+  position: absolute; width: 76px; height: 76px; border-radius: 50%;
+  background-color: var(--key); border: 6px solid var(--line);
+}
+.custom .stick.left  { left: 82px;  top: 130px; }
+.custom .stick.right { left: 342px; top: 247px; }
+
+/* D-pad */
+.custom .dpad { left: 168px; top: 232px; width: 108px; height: 108px; }
+.custom .face {
+  position: absolute; width: 36px; height: 36px;
+  background-color: var(--key); border-radius: 7px;
+}
+.custom .face.up    { left: 36px; top: 0; }
+.custom .face.down  { left: 36px; top: 72px; }
+.custom .face.left  { left: 0;    top: 36px; }
+.custom .face.right { left: 72px; top: 36px; }
+
+/* Pressed state */
+.custom .button.pressed, .custom .face.pressed, .custom .back.pressed,
+.custom .start.pressed, .custom .stick.pressed {
+  background-color: var(--hit);
+  box-shadow: 0 0 14px var(--hit);
+}
+
+/* PS5-style overrides */
+.controller.custom {
+  --body: #0c0c0f; --key: #7b2ff7; --line: #3a3a44; --hit: #1677ff;
+  background: #0c0c0f;
+  box-shadow: inset 0 0 30px #26262e;
+}
+/* Touchpad */
+.controller.custom::before {
+  content: ""; position: absolute; left: 196px; top: 92px;
+  width: 200px; height: 96px; background: #1d1d23; border-radius: 14px 14px 30px 30px;
+}
+.custom .arrows { left: 160px; top: 100px; width: 272px; }
+.custom .back, .custom .start { width: 22px; height: 34px; }
+
+/* White symbols: cross, circle, square, triangle */
+.custom .button { border-color: #fff; font-size: 26px; }
+.custom .a::after { content: "✕"; }
+.custom .b::after { content: "○"; }
+.custom .x::after { content: "□"; }
+.custom .y::after { content: "△"; }
+
+.custom .stick { border-color: #2b2b33; }
+.custom .bumper, .custom .trigger,
+.custom .triggers::before, .custom .triggers::after {
+  color: #fff; font: bold 15px/22px sans-serif; text-align: center;
+}
+.custom .trigger, .custom .triggers::before, .custom .triggers::after { line-height: 34px; }
+.custom .bumper.left::after { content: "L1"; }
+.custom .bumper.right::after { content: "R1"; }
+/* Purple L2/R2 underneath, blue fades in as you pull */
+.custom .triggers::before, .custom .triggers::after {
+  position: absolute; top: 0; width: 110px; height: 34px;
+  background: var(--key); border-radius: 10px;
+}
+.custom .triggers::before { content: "L2"; left: 0; }
+.custom .triggers::after { content: "R2"; right: 0; }
+.custom .trigger { z-index: 1; }
+.custom .trigger.left::after { content: "L2"; }
+.custom .trigger.right::after { content: "R2"; }
+
+/* Gamepad shape with grips, PlayStation-style layout */
+.controller.custom {
+  border: 0; border-radius: 0; box-shadow: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Cpath fill='%230c0c0f' stroke='%234a4a58' stroke-width='4' d='M150 82 H450 C520 82 548 130 566 210 C590 310 590 388 535 392 C490 394 462 320 420 300 H180 C138 320 110 394 65 392 C10 388 10 310 34 210 C52 130 80 82 150 82 Z'/%3E%3C/svg%3E") 0 0 / 600px 400px no-repeat;
+}
+.controller.custom::before { left: 200px; top: 90px; }
+.custom .arrows { left: 166px; top: 98px; width: 268px; }
+.custom .dpad { left: 66px; top: 111px; }
+.custom .abxy { left: 414px; top: 99px; }
+.custom .stick.left { left: 177px; top: 212px; }
+.custom .stick.right { left: 347px; top: 212px; }
+
+/* Touchpad lights up with Select/Back */
+.controller.custom:has(.back.pressed)::before {
+  background: #1677ff;
+  box-shadow: 0 0 14px #1677ff;
+}
+
+/* Polish: matte body, purple edge glow, smoother grips, own light strip */
+.controller.custom {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%2326262e'/%3E%3Cstop offset='1' stop-color='%23070709'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' stroke='%237b2ff7' stroke-width='4' d='M150 6 H450 C530 6 560 70 574 180 C598 300 590 392 532 395 C485 396 465 322 405 306 C340 298 260 298 195 306 C135 322 115 396 68 395 C10 392 2 300 26 180 C40 70 70 6 150 6 Z'/%3E%3C/svg%3E") 0 0 / 600px 400px no-repeat;
+  filter: drop-shadow(0 0 10px #7b2ff7);
+}
+.custom .button, .custom .face, .custom .stick, .custom .bumper {
+  box-shadow: inset 0 3px 6px #ffffff40, inset 0 -4px 6px #00000070;
+}
+
+/* Narrower L1/R1 and L2/R2 */
+.custom .triggers, .custom .bumpers { left: 105px; width: 390px; }
+.custom .trigger, .custom .bumper, .custom .triggers::before, .custom .triggers::after { width: 80px; }
+
+/* Same-size symbols */
+.custom .button::after { content: ""; display: block; width: 40px; height: 40px; background: center / 40px 40px no-repeat; }
+.custom .a::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none' stroke='white' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M13 13L27 27M27 13L13 27'/%3E%3C/svg%3E"); }
+.custom .b::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none' stroke='white' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'%3E%3Ccircle cx='20' cy='20' r='9'/%3E%3C/svg%3E"); }
+.custom .x::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none' stroke='white' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'%3E%3Crect x='12' y='12' width='16' height='16'/%3E%3C/svg%3E"); }
+.custom .y::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none' stroke='white' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M20 10L30 27H10Z'/%3E%3C/svg%3E"); }
+
+/* L3 and R3 */
+.custom .stick { color: #fff; font: bold 18px/64px sans-serif; text-align: center; }
+.custom .stick.left::after { content: "L3"; }
+.custom .stick.right::after { content: "R3"; }
+
+/* Smaller sticks */
+.custom .stick { width: 66px; height: 66px; border-width: 5px; line-height: 56px; }
+.custom .stick.left { left: 182px; top: 217px; }
+.custom .stick.right { left: 352px; top: 217px; }
+
+/* Center the symbols */
+.custom .button::after { position: absolute; left: 0; top: 0; }
+
+/* L1/R1 and L2/R2 above the body */
+.controller.custom { translate: 0 45px; }
+.custom .triggers { top: -78px; }
+.custom .bumpers { top: -36px; }
+
+/* Glowing touchpad with name */
+.controller.custom::before {
+  content: "POTATO"; box-sizing: border-box; border: 2px solid #fff;
+  box-shadow: 0 0 8px #fff, inset 0 0 6px #fff8;
+  color: #fff; font: bold 24px/92px sans-serif; letter-spacing: 3px; text-align: center;
+}
