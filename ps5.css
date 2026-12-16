@@ -1,0 +1,123 @@
+/* PS5-style black skin for GamePad Viewer */
+.controller.custom {
+  --body: #171329;
+  --key: #2e2752;
+  --line: #35e0e8;
+  --hit: #ff4fa3;
+  width: 600px;
+  height: 400px;
+  background: radial-gradient(circle at 50% 30%, #2a2250, var(--body) 70%);
+  border: 4px solid var(--line);
+  border-radius: 110px 110px 160px 160px;
+  box-shadow: 0 0 18px var(--line);
+}
+.custom.disconnected { opacity: .35; }
+.custom div { box-sizing: border-box; background-image: none; }
+.custom .quadrant { display: none; }
+
+.custom .triggers, .custom .bumpers, .custom .arrows,
+.custom .abxy, .custom .sticks, .custom .dpad { position: absolute; }
+
+/* Triggers (LT, RT) and bumpers (LB, RB) */
+.custom .triggers { left: 90px; top: 18px; width: 420px; height: 34px; }
+.custom .bumpers  { left: 90px; top: 60px; width: 420px; height: 22px; }
+.custom .trigger, .custom .bumper {
+  position: absolute; width: 110px; height: 100%;
+  background-color: var(--key); border-radius: 10px;
+}
+.custom .trigger { background-color: var(--hit); }
+.custom .trigger.left, .custom .bumper.left { left: 0; }
+.custom .trigger.right, .custom .bumper.right { right: 0; }
+.custom .bumper.pressed { background-color: var(--hit); }
+
+/* Back and Start */
+.custom .arrows { left: 242px; top: 140px; width: 116px; height: 22px; }
+.custom .back, .custom .start {
+  position: absolute; top: 0; width: 42px; height: 22px;
+  background-color: var(--key); border-radius: 11px;
+}
+.custom .back { left: 0; }
+.custom .start { right: 0; }
+
+/* A B X Y */
+.custom .abxy { left: 414px; top: 102px; width: 132px; height: 132px; }
+.custom .button {
+  position: absolute; width: 44px; height: 44px; border-radius: 50%;
+  background-color: var(--key); border: 2px solid var(--line);
+  color: #fff; font: bold 20px/40px sans-serif; text-align: center;
+}
+.custom .a { left: 44px; top: 88px; }
+.custom .b { left: 88px; top: 44px; }
+.custom .x { left: 0;    top: 44px; }
+.custom .y { left: 44px; top: 0; }
+.custom .a::after { content: "A"; }
+.custom .b::after { content: "B"; }
+.custom .x::after { content: "X"; }
+.custom .y::after { content: "Y"; }
+
+/* Sticks (the site moves them for you) */
+.custom .sticks { left: 0; top: 0; }
+.custom .stick {
+  position: absolute; width: 76px; height: 76px; border-radius: 50%;
+  background-color: var(--key); border: 6px solid var(--line);
+}
+.custom .stick.left  { left: 82px;  top: 130px; }
+.custom .stick.right { left: 342px; top: 247px; }
+
+/* D-pad */
+.custom .dpad { left: 168px; top: 232px; width: 108px; height: 108px; }
+.custom .face {
+  position: absolute; width: 36px; height: 36px;
+  background-color: var(--key); border-radius: 7px;
+}
+.custom .face.up    { left: 36px; top: 0; }
+.custom .face.down  { left: 36px; top: 72px; }
+.custom .face.left  { left: 0;    top: 36px; }
+.custom .face.right { left: 72px; top: 36px; }
+
+/* Pressed state */
+.custom .button.pressed, .custom .face.pressed, .custom .back.pressed,
+.custom .start.pressed, .custom .stick.pressed {
+  background-color: var(--hit);
+  box-shadow: 0 0 14px var(--hit);
+}
+
+/* PS5-style overrides */
+.controller.custom {
+  --body: #0c0c0f; --key: #7b2ff7; --line: #3a3a44; --hit: #1677ff;
+  background: #0c0c0f;
+  box-shadow: inset 0 0 30px #26262e;
+}
+/* Touchpad */
+.controller.custom::before {
+  content: ""; position: absolute; left: 196px; top: 92px;
+  width: 200px; height: 96px; background: #1d1d23; border-radius: 14px 14px 30px 30px;
+}
+.custom .arrows { left: 160px; top: 100px; width: 272px; }
+.custom .back, .custom .start { width: 22px; height: 34px; }
+
+/* White symbols: cross, circle, square, triangle */
+.custom .button { border-color: #fff; font-size: 26px; }
+.custom .a::after { content: "✕"; }
+.custom .b::after { content: "○"; }
+.custom .x::after { content: "□"; }
+.custom .y::after { content: "△"; }
+
+.custom .stick { border-color: #2b2b33; }
+.custom .bumper, .custom .trigger,
+.custom .triggers::before, .custom .triggers::after {
+  color: #fff; font: bold 15px/22px sans-serif; text-align: center;
+}
+.custom .trigger, .custom .triggers::before, .custom .triggers::after { line-height: 34px; }
+.custom .bumper.left::after { content: "L1"; }
+.custom .bumper.right::after { content: "R1"; }
+/* Purple L2/R2 underneath, blue fades in as you pull */
+.custom .triggers::before, .custom .triggers::after {
+  position: absolute; top: 0; width: 110px; height: 34px;
+  background: var(--key); border-radius: 10px;
+}
+.custom .triggers::before { content: "L2"; left: 0; }
+.custom .triggers::after { content: "R2"; right: 0; }
+.custom .trigger { z-index: 1; }
+.custom .trigger.left::after { content: "L2"; }
+.custom .trigger.right::after { content: "R2"; }
